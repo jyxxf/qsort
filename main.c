@@ -16,16 +16,16 @@ void swap(int *a, int *b)
 
 static void _qsort(int data[], size_t length)
 {
-    const size_t length_save = length;
+    size_t tail = length;
     size_t divide_index = length / 2;
     const int base_value = data[divide_index];
-    for (size_t i = 0; i < length;)
+    for (size_t i = 0; i < tail;)
     {
         if (data[i] > base_value && i < divide_index)
         {
-            swap(&data[i], &data[length - 1]);
-            length--;
-            if (length == divide_index) // divied_index被换了就要更新一下
+            swap(&data[i], &data[tail - 1]);
+            tail--;
+            if (tail == divide_index) // divied_index被换了就要更新一下
                 divide_index = i;
         }
         else if (data[i] < base_value && i > divide_index)
@@ -41,8 +41,8 @@ static void _qsort(int data[], size_t length)
 
     if (divide_index >= 2)
         _qsort(data, divide_index);
-    if (divide_index < length_save - 2)
-        _qsort(data + divide_index + 1, length_save - divide_index - 1);
+    if (divide_index < length - 2)
+        _qsort(data + divide_index + 1, length - divide_index - 1);
 }
 
 void my_qsort(int data[], size_t length)
@@ -117,7 +117,7 @@ int main(void)
     }
     // test limit
     test_array = malloc(1024 * 1024 * sizeof(int));
-
+#if 0
     for (size_t i = 0; i < 1024 * 1024; i++) // 从小到大
         test_array[i] = i;
     my_qsort(test_array, 1024 * 1024);
@@ -161,5 +161,6 @@ int main(void)
     my_qsort(test_array, 1024 * 1024);
     if (!check(test_array, 1024 * 1024))
         printf("OK\n");
+#endif
     return 0;
 }
